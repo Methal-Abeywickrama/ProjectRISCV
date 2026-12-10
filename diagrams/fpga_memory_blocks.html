@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tang Nano 20K: Flip-Flops / LUTs vs. BSRAM</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #141416; color: #e4e4e7; font-family: system-ui, -apple-system, sans-serif; display: flex; justify-content: center; }
+    svg { max-width: 900px; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 780 390" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e" />
+      </marker>
+      <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a1a1aa" />
+      </marker>
+      <marker id="arrow-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+      </marker>
+    </defs>
+
+    <text x="14" y="22" font-size="14" font-weight="600" fill="#f4f4f5">Inside Your Tang Nano 20K: Flip-Flops / LUTs vs. BSRAM</text>
+    <text x="14" y="40" font-size="11.5" fill="#a1a1aa">Why reg_file (32 x 32-bit, 2R1W) uses Flip-Flops + LUT MUXes instead of Block RAM (BSRAM)</text>
+
+    <!-- LEFT PANEL -->
+    <rect x="12" y="54" width="370" height="324" rx="10" fill="#1c1c20" stroke="#2e2e35" stroke-width="1.2" />
+    <rect x="24" y="66" width="346" height="30" rx="6" fill="#22c55e" fill-opacity="0.14" stroke="#22c55e" stroke-opacity="0.45" stroke-width="1" />
+    <text x="197" y="85" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4ade80">Flip-Flops + LUT MUXes (Used for reg_file)</text>
+
+    <text x="26" y="128" font-size="11" font-family="monospace" fill="#f4f4f5">rs1 [4:0]</text>
+    <text x="26" y="176" font-size="11" font-family="monospace" fill="#f4f4f5">rs2 [4:0]</text>
+    <text x="26" y="232" font-size="11" font-family="monospace" fill="#f4f4f5">rd, wdata</text>
+    <text x="26" y="246" font-size="10" fill="#a1a1aa">+ clk, we</text>
+
+    <line x1="90" y1="124" x2="128" y2="124" stroke="#22c55e" stroke-width="1.6" marker-end="url(#arrow-ok)" />
+    <line x1="90" y1="172" x2="128" y2="172" stroke="#22c55e" stroke-width="1.6" marker-end="url(#arrow-ok)" />
+    <line x1="90" y1="234" x2="128" y2="234" stroke="#a1a1aa" stroke-width="1.6" marker-end="url(#arrow-muted)" />
+
+    <rect x="132" y="108" width="136" height="148" rx="8" fill="#4f46e5" fill-opacity="0.28" stroke="#6366f1" stroke-width="1.5" />
+    <text x="200" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#f4f4f5">1,024 Flip-Flops</text>
+    <text x="200" y="148" text-anchor="middle" font-size="10.5" fill="#c7d2fe">32 regs x 32 bits</text>
+
+    <rect x="142" y="160" width="116" height="22" rx="4" fill="#18181b" stroke="#22c55e" stroke-opacity="0.6" stroke-width="1" />
+    <text x="200" y="175" text-anchor="middle" font-size="10" fill="#f4f4f5">Read 1 + Read 2 (LUT)</text>
+
+    <rect x="142" y="190" width="116" height="22" rx="4" fill="#18181b" stroke="#3f3f46" stroke-width="1" />
+    <text x="200" y="205" text-anchor="middle" font-size="10" fill="#a1a1aa">Write 1 (posedge clk)</text>
+
+    <text x="200" y="242" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4ade80">3 ports simultaneously</text>
+
+    <line x1="268" y1="138" x2="310" y2="138" stroke="#22c55e" stroke-width="1.6" marker-end="url(#arrow-ok)" />
+    <line x1="268" y1="184" x2="310" y2="184" stroke="#22c55e" stroke-width="1.6" marker-end="url(#arrow-ok)" />
+    <text x="289" y="132" text-anchor="middle" font-size="9.5" font-family="monospace" fill="#f4f4f5">rdata1</text>
+    <text x="289" y="178" text-anchor="middle" font-size="9.5" font-family="monospace" fill="#f4f4f5">rdata2</text>
+
+    <rect x="314" y="122" width="54" height="80" rx="7" fill="#0d9488" fill-opacity="0.30" stroke="#14b8a6" stroke-width="1.5" />
+    <text x="341" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="#f4f4f5">ALU</text>
+    <text x="341" y="174" text-anchor="middle" font-size="9.5" fill="#99f6e4">same</text>
+    <text x="341" y="186" text-anchor="middle" font-size="9.5" fill="#99f6e4">cycle</text>
+
+    <line x1="26" y1="274" x2="368" y2="274" stroke="#2e2e35" stroke-width="1" />
+    <text x="28" y="295" font-size="11.5" fill="#4ade80">✓</text>
+    <text x="44" y="295" font-size="11.5" fill="#f4f4f5">Instant (combinational) reads: 0 clock delay</text>
+    <text x="28" y="318" font-size="11.5" fill="#4ade80">✓</text>
+    <text x="44" y="318" font-size="11.5" fill="#f4f4f5">2 reads + 1 write all happen in 1 clock cycle</text>
+    <text x="28" y="341" font-size="11.5" fill="#4ade80">✓</text>
+    <text x="44" y="341" font-size="11.5" fill="#f4f4f5">Uses ~5% of the chip's 20,736 LUTs/FFs</text>
+    <text x="44" y="362" font-size="10.5" fill="#a1a1aa">Best for: PC, counters, FSMs, small Register File</text>
+
+    <!-- RIGHT PANEL -->
+    <rect x="398" y="54" width="370" height="324" rx="10" fill="#1c1c20" stroke="#2e2e35" stroke-width="1.2" />
+    <rect x="410" y="66" width="346" height="30" rx="6" fill="#ef4444" fill-opacity="0.14" stroke="#ef4444" stroke-opacity="0.45" stroke-width="1" />
+    <text x="583" y="85" text-anchor="middle" font-size="12.5" font-weight="600" fill="#f87171">BSRAM Block (Cannot do 1-cycle reg_file)</text>
+
+    <text x="412" y="138" font-size="11" font-family="monospace" fill="#f4f4f5">Port A</text>
+    <text x="412" y="151" font-size="9.5" fill="#a1a1aa">addr / data</text>
+    <text x="412" y="196" font-size="11" font-family="monospace" fill="#f4f4f5">Port B</text>
+    <text x="412" y="209" font-size="9.5" fill="#a1a1aa">addr / data</text>
+    <text x="412" y="242" font-size="10.5" fill="#f87171">3rd port? None</text>
+
+    <line x1="472" y1="140" x2="508" y2="140" stroke="#a1a1aa" stroke-width="1.6" marker-end="url(#arrow-muted)" />
+    <line x1="472" y1="198" x2="508" y2="198" stroke="#a1a1aa" stroke-width="1.6" marker-end="url(#arrow-muted)" />
+
+    <rect x="512" y="108" width="142" height="148" rx="8" fill="#0f766e" fill-opacity="0.28" stroke="#14b8a6" stroke-width="1.5" />
+    <text x="583" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#f4f4f5">Dedicated SRAM</text>
+    <text x="583" y="148" text-anchor="middle" font-size="10.5" fill="#99f6e4">46 blocks x 18 Kbit</text>
+
+    <rect x="524" y="164" width="118" height="44" rx="5" fill="#18181b" stroke="#ef4444" stroke-opacity="0.7" stroke-width="1.2" />
+    <text x="583" y="182" text-anchor="middle" font-size="10.5" font-weight="600" fill="#f87171">Clocked Output</text>
+    <text x="583" y="198" text-anchor="middle" font-size="9.5" fill="#a1a1aa">+1 cycle read delay</text>
+
+    <text x="583" y="242" text-anchor="middle" font-size="10.5" font-weight="600" fill="#f87171">Max 2 ports total</text>
+
+    <line x1="654" y1="184" x2="698" y2="184" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-err)" />
+    <text x="676" y="176" text-anchor="middle" font-size="9.5" fill="#f87171">next clk</text>
+
+    <rect x="702" y="150" width="54" height="68" rx="7" fill="#ef4444" fill-opacity="0.14" stroke="#ef4444" stroke-opacity="0.6" stroke-width="1.2" />
+    <text x="729" y="178" text-anchor="middle" font-size="10.5" font-weight="600" fill="#f87171">Too</text>
+    <text x="729" y="193" text-anchor="middle" font-size="10.5" font-weight="600" fill="#f87171">Late</text>
+    <text x="729" y="208" text-anchor="middle" font-size="9" fill="#a1a1aa">for ALU</text>
+
+    <line x1="412" y1="274" x2="754" y2="274" stroke="#2e2e35" stroke-width="1" />
+    <text x="414" y="295" font-size="11.5" fill="#f87171">✕</text>
+    <text x="430" y="295" font-size="11.5" fill="#f4f4f5">Synchronous reads: data waits for next posedge clk</text>
+    <text x="414" y="318" font-size="11.5" fill="#f87171">✕</text>
+    <text x="430" y="318" font-size="11.5" fill="#f4f4f5">Only 2 physical ports (can't do 2R + 1W at once)</text>
+    <text x="414" y="341" font-size="11.5" fill="#4ade80">✓</text>
+    <text x="430" y="341" font-size="11.5" fill="#f4f4f5">Huge capacity (~103 KB total across 46 blocks)</text>
+    <text x="430" y="362" font-size="10.5" fill="#a1a1aa">Best for: Program RAM, Data RAM, NN Weights</text>
+  </svg>
+</body>
+</html>
